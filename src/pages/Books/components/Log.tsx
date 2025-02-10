@@ -1,6 +1,7 @@
-import { ActionIcon, Button, Divider, Flex, NumberInput, Table } from '@mantine/core';
+import { ActionIcon, Button, Divider, Group, NumberInput, Table } from '@mantine/core';
 import { DatePickerInput } from '@mantine/dates';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { RiDeleteBin5Line } from 'react-icons/ri';
 import { Book, BookLog } from '../types/book-types';
 
@@ -10,44 +11,66 @@ interface BookLogProps {
 }
 
 function Log({ book, updateBook }: BookLogProps) {
-  const [log, setBookLog] = useState<BookLog>();
-  
+  const [log, setBookLog] = useState<BookLog | null>(null);
+
   const handleReadedPageChange = (value: string | number) => {
     if (!value) return;
 
-    setBookLog({ ...log, readedPage: value });
+    setBookLog({ ...log, readedPage: value, id: crypto.randomUUID() });
   };
 
   const handleReadedDateChange = (value: Date | null) => {
     if (!value) return;
 
-    setBookLog({ ...log, readedDate: value });
+    setBookLog({ ...log, readedDate: value, id: crypto.randomUUID() });
   };
 
   const handleAddLog = () => {
- 
+    debugger;
+    if (!log) {
+      toast.error('boş geçme kanka');
+      return;
+    }
+
+    if (!log || !log?.readedPage || !log?.readedDate) {
+      toast.error('boş geçme kanka');
+      return;
+    }
+
     updateBook({
       ...book,
       logs: [
         ...book.logs,
         {
+          id: crypto.randomUUID(),
           readedPage: log?.readedPage,
           readedDate: log?.readedDate,
         },
       ],
-    }); 
+    });
+
+    setBookLog(null);
   };
 
   const handleDeleteLog = (log: BookLog) => {
- alert('delete icon');
-  }
+    alert('delete icon');
+  };
 
   return (
     <>
-      <Flex justify={'space-between'} gap={5} direction={'row'}>
-        <NumberInput label="Readed Page" onChange={value => handleReadedPageChange(value)} />
-        <DatePickerInput label="Readed Date" onChange={e => handleReadedDateChange(e)} />
-      </Flex>
+      <Group grow>
+        <NumberInput
+          value={log?.readedPage ?? ''}
+          label="Readed Page"
+          onChange={value => handleReadedPageChange(value)}
+        />
+        <DatePickerInput
+          value={log?.readedDate ?? null}
+          label="Readed Date"
+          onChange={e => handleReadedDateChange(e)}
+          allowDeselect
+        />
+      </Group>
 
       <Button mt={5} onClick={handleAddLog}>
         Add Log
@@ -61,7 +84,7 @@ function Log({ book, updateBook }: BookLogProps) {
           </Table.Tr>
         </Table.Thead>
         {book.logs.map(log => (
-          <Table.Tr>
+          <Table.Tr key={log.id}>
             <Table.Td>{log.readedPage}</Table.Td>
             <Table.Td>{log.readedDate?.toLocaleDateString()}</Table.Td>
             <Table.Td>

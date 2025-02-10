@@ -3,6 +3,9 @@ const routes = {
   main: '/',
   books: '/books',
   workouts: '/workouts',
+  forum: '/forum',
+  users: '/users',
+  berber: '/berber',
 } as const;
 
 export default routes;

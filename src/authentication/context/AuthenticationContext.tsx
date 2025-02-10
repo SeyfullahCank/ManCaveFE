@@ -21,14 +21,9 @@ function AuthenticationProvider({ children }: AuthenticationProviderProps) {
   const { setCurrentUser } = useCredentialActions();
 
   const authenticateUser = (request: AuthenticationRequest): boolean => {
-    
     if (!request.username) return false;
 
     if (!request.password) return false;
-
-    if(request.username !== '2' && request.password === '2'){
-      alert('Bu şifre GörkemTakak kullanıcısının şifresidir, siz kullanamazsınız.')
-    }
 
     if (request.password === '1' && request.username === '1') {
       setCurrentUser({
@@ -37,17 +32,15 @@ function AuthenticationProvider({ children }: AuthenticationProviderProps) {
         userId: '1',
       });
       return true;
-    }
-    else if(request.password === '2' && request.username === '2'){
+    } else if (request.password === '2' && request.username === '2') {
       setCurrentUser({
         name: 'Görkem',
         surname: 'Takak',
         userId: '2',
       });
       return true;
-    }
-    else{
-      return false
+    } else {
+      return false;
     }
   };
 

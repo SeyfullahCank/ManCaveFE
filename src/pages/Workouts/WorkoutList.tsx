@@ -2,11 +2,11 @@ import { Button, Flex, Modal, Table } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useState } from 'react';
 import WorkoutModal from './components/WorkoutModal';
+import WorkoutStatus from './components/WorkoutStatus';
 import useWorkouts from './hooks/useWorkouts';
 import { Workout } from './types/workout-types';
 
 function WorkoutList() {
-  
   const { workouts, addWorkout, updateWorkout } = useWorkouts();
 
   const [opened, { open, close }] = useDisclosure(false);
@@ -15,24 +15,22 @@ function WorkoutList() {
     name: '',
     date: new Date(),
     details: [],
-  }); 
+  });
 
   const handleAddWorkout = () => {
-
     setSelectedWorkout(null);
 
     open();
   };
 
   const handleOpenWorkoutDetail = (name: string) => {
-    const workout = workouts.find(x=>x.name == name);
+    const workout = workouts.find(x => x.name == name);
 
-    if(!workout)
-      return;
+    if (!workout) return;
 
-    setSelectedWorkout( workout);
+    setSelectedWorkout(workout);
     open();
-  }
+  };
 
   const workoutLines = workouts.map(workout => (
     <Table.Tr key={workout.name}>
@@ -44,10 +42,9 @@ function WorkoutList() {
 
   return (
     <>
+      <WorkoutStatus />
       <Flex direction={'column'} gap={5}>
- 
-
-        <Button size="xs" w={150} onClick={handleAddWorkout}>
+        <Button mt={15} size="xs" w={150} onClick={handleAddWorkout}>
           Add Workout
         </Button>
       </Flex>

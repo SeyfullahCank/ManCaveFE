@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 const BookLogSchema = z.object({
+  id: z.string().uuid(),
   readedPage: z.number().or(z.string()).optional(),
   readedDate: z.date().optional(),
 });

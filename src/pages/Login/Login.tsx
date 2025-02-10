@@ -24,14 +24,12 @@ function Login(props: PaperProps) {
   });
 
   const onFormSubmit = () => {
-    
     const isAuthenticated = auth.authenticateUser(form.values);
 
-    if (!isAuthenticated){
-      
-      alert('Hop nereye hemşerim.')
+    if (!isAuthenticated) {
+      alert('Hop nereye hemşerim.');
       return;
-    } 
+    }
 
     navigate('/');
   };

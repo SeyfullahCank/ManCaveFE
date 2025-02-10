@@ -2,6 +2,7 @@ import { Burger, Button, Flex, Text } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 import { useAuthenticationContext } from '../../authentication/context/AuthenticationContext';
 import routes from '../../constants/routes';
+import { useLayoutActions } from '../store/useLayoutStore';
 
 interface HeaderProps {
   mobileOpened: boolean;
@@ -15,8 +16,11 @@ function Header({ mobileOpened, desktopOpened, toggleMobile, toggleDesktop }: He
 
   const auth = useAuthenticationContext();
 
+  const { clearCurrentPage } = useLayoutActions();
+
   const handleBeniSal = () => {
     auth.logoutUser();
+    clearCurrentPage();
     navigate(routes.login);
   };
 
